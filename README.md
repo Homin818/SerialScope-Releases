@@ -8,9 +8,7 @@
 
 🌐 **Website:** [serialscope.dev](https://serialscope.dev) &nbsp;·&nbsp; 📦 **Releases:** [Download Latest](https://github.com/Homin818/SerialScope-Releases/releases/latest) &nbsp;·&nbsp; 💬 **Feedback & Bugs:** [Open an Issue](https://github.com/Homin818/SerialScope-Releases/issues)
 
-<!-- Optional: Upload a 60fps waveform screenshot or GIF and embed it here:
 ![SerialScope Demo](./docs/demo.gif)
--->
 
 ---
 
