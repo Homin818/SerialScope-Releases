@@ -50,6 +50,15 @@ Run `SerialScope_0.1.0_x64-setup.exe`. If Windows SmartScreen prompts on first l
 
 ---
 
+## Documentation & Embedded Guides
+
+- [How to Plot Packed C Structs Over UART on macOS & Windows (ESP32 & STM32 Guide)](https://serialscope.dev/guides/plot-c-struct-over-uart)
+- [macOS Apple Silicon USB-Serial Debugging Guide (`/dev/cu.usbserial`, CH340, CP210x & 921600 bps)](https://serialscope.dev/guides/macos-usb-serial-debugging)
+- [How to Plot Multiple `printf()` Sensor Values Over Serial (ESP32 & STM32 CSV Guide)](https://serialscope.dev/guides/esp32-stm32-csv-serial-plotter)
+- [SerialScope vs CoolTerm, Arduino Serial Plotter & Serial Studio (2026 Comparison)](https://serialscope.dev/guides/coolterm-serial-plotter-alternative)
+
+---
+
 ## Editions
 
 SerialScope is distributed as a closed-source native desktop application with a **Free** tier for everyday serial monitoring & plotting and a **Pro** license for advanced workflows. See [serialscope.dev](https://serialscope.dev) for full details.
