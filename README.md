@@ -17,36 +17,33 @@
 When debugging MCU firmware over UART, hardware and firmware engineers often end up writing throwaway Python scripts just to unpack binary C structs and plot real-time sensor waveforms. **SerialScope** replaces that ad-hoc workflow with a fast, tiny (~2 MB installer) native desktop app.
 
 ### Key Features
-- **Native Rust & Tauri Performance** — Low memory footprint and responsive UI even under high-baud-rate continuous streams.
-- **Binary C-Struct Protocol Decoder** — Define frame headers and C-style struct layouts directly to unpack framed UART packets in real time without writing parser scripts.
-- **60fps Multi-Channel Live Oscilloscope** — Plot decoded sensor and telemetry channels smoothly in real time.
-- **Cross-Platform** — Native builds for macOS (Apple Silicon & Intel) and Windows (64-bit).
+- **Native Rust & Tauri v2 Performance** — ~2 MB installer, low memory footprint, and off-UI-thread serial I/O up to **3,000,000 bps** (+ custom baud rates & toggleable DTR).
+- **Binary C-Struct Protocol Decoder** — Paste packed C `struct` layouts with **Sync Header**, **Sync + Length** (vendor variable-length frames), **COBS (`0x00`)**, or **SLIP (`0xC0`)** framing, plus optional trailing **CRC-16 (CCITT-FALSE / Modbus)**, **CRC-8**, **XOR-8**, and **Sum-8** validation with 1-byte sliding-window resync.
+- **60fps Multi-Channel Live Oscilloscope** — HiDPI Canvas waveform plotter with per-channel normalization, hover crosshair readout, A/B delta (`ΔV` / `Δt`) cursors, ASCII CSV / `key:value` auto-plotting, and a built-in 50Hz hardware-free simulator.
+- **Cross-Platform** — Native signed & notarized builds for **macOS (Apple Silicon & Intel)** and **Windows (x64 & ARM64)**.
 
 ---
 
-## Downloads (`v0.1.0`)
+## Downloads (Latest: `v0.1.5`)
 
-| Platform | Architecture | Installer | Size |
+| Platform | Architecture | 1-Click Direct Download | Approx. Size |
 | --- | --- | --- | --- |
-| **macOS** | Apple Silicon (M1 / M2 / M3 / M4) | [`SerialScope_0.1.0_aarch64.dmg`](https://github.com/Homin818/SerialScope-Releases/releases/download/v0.1.0/SerialScope_0.1.0_aarch64.dmg) | ~2.0 MB |
-| **macOS** | Intel (x64) | [`SerialScope_0.1.0_x64.dmg`](https://github.com/Homin818/SerialScope-Releases/releases/download/v0.1.0/SerialScope_0.1.0_x64.dmg) | ~2.2 MB |
-| **Windows** | 64-bit (x64) | [`SerialScope_0.1.0_x64-setup.exe`](https://github.com/Homin818/SerialScope-Releases/releases/download/v0.1.0/SerialScope_0.1.0_x64-setup.exe) | ~1.5 MB |
+| **macOS** | Apple Silicon (M1 / M2 / M3 / M4) | [Download macOS ARM64 (`.dmg`)](https://serialscope.dev/download/mac-arm64) | ~2.3 MB |
+| **macOS** | Intel (x64) | [Download macOS Intel (`.dmg`)](https://serialscope.dev/download/mac-x64) | ~2.5 MB |
+| **Windows** | 64-bit (x64) | [Download Windows x64 (`.exe`)](https://serialscope.dev/download/win-x64) | ~1.5 MB |
+| **Windows** | ARM64 | [Download Windows ARM64 (`.exe`)](https://serialscope.dev/download/win-arm64) | ~1.4 MB |
 
-> Looking for checksums or release notes? See the [Releases page](https://github.com/Homin818/SerialScope-Releases/releases).
+> Looking for `.msi` installers, `.app.tar.gz` bundles, checksums, or release notes? See the [Latest Release](https://github.com/Homin818/SerialScope-Releases/releases/latest).
 
 ---
 
 ## Installation Notes
 
-### macOS (Gatekeeper)
-If macOS warns about an unidentified developer on first launch, drag `SerialScope.app` into `/Applications` and run:
-
-```bash
-xattr -cr /Applications/SerialScope.app
-```
+### macOS
+Official macOS builds are **signed and notarized with an Apple Developer ID** — drag `SerialScope.app` into `/Applications` and launch directly without Gatekeeper workarounds.
 
 ### Windows
-Run `SerialScope_0.1.0_x64-setup.exe`. If Windows SmartScreen prompts on first launch, click **More info → Run anyway**.
+Run the downloaded `*-setup.exe` (or `.msi` from the [Releases page](https://github.com/Homin818/SerialScope-Releases/releases/latest)). If Windows SmartScreen prompts on a newly released build, click **More info → Run anyway**.
 
 ---
 
