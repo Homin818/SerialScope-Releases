@@ -24,7 +24,7 @@ When debugging MCU firmware over UART, hardware and firmware engineers often end
 
 ---
 
-## Downloads (Latest: `v0.1.5`)
+## Downloads (Latest: `v0.1.6`)
 
 | Platform | Architecture | 1-Click Direct Download | Approx. Size |
 | --- | --- | --- | --- |
